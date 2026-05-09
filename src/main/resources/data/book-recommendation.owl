@@ -265,4 +265,80 @@
         <br:suitableForLevel rdf:resource="http://example.org/book-recommendation#Beginner"/>
     </owl:NamedIndividual>
 
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#Foundation">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <rdfs:label>Foundation</rdfs:label>
+        <br:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Foundation</br:title>
+        <br:hasAuthor rdf:resource="http://example.org/book-recommendation#Isaac_Asimov"/>
+        <br:hasTheme rdf:resource="http://example.org/book-recommendation#Science_Fiction"/>
+        <br:suitableForLevel rdf:resource="http://example.org/book-recommendation#Intermediate"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#Nancy_Drew">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <rdfs:label>Nancy Drew</rdfs:label>
+        <br:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nancy Drew</br:title>
+        <br:hasAuthor rdf:resource="http://example.org/book-recommendation#Carolyn_Keene"/>
+        <br:hasTheme rdf:resource="http://example.org/book-recommendation#Mystery"/>
+        <br:suitableForLevel rdf:resource="http://example.org/book-recommendation#Beginner"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#Gone_Girl">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <rdfs:label>Gone Girl</rdfs:label>
+        <br:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gone Girl</br:title>
+        <br:hasAuthor rdf:resource="http://example.org/book-recommendation#Gillian_Flynn"/>
+        <br:hasTheme rdf:resource="http://example.org/book-recommendation#Murder"/>
+        <br:hasTheme rdf:resource="http://example.org/book-recommendation#Mystery"/>
+        <br:suitableForLevel rdf:resource="http://example.org/book-recommendation#Intermediate"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#A_Game_Of_Thrones">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <rdfs:label>A Game of Thrones</rdfs:label>
+        <br:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Game of Thrones</br:title>
+        <br:hasAuthor rdf:resource="http://example.org/book-recommendation#George_R_R_Martin"/>
+        <br:hasTheme rdf:resource="http://example.org/book-recommendation#Fantasy"/>
+        <br:suitableForLevel rdf:resource="http://example.org/book-recommendation#Advanced"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#The_Martian">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <rdfs:label>The Martian</rdfs:label>
+        <br:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Martian</br:title>
+        <br:hasAuthor rdf:resource="http://example.org/book-recommendation#Andy_Weir"/>
+        <br:hasTheme rdf:resource="http://example.org/book-recommendation#Science_Fiction"/>
+        <br:suitableForLevel rdf:resource="http://example.org/book-recommendation#Advanced"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#Isaac_Asimov">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Author"/>
+        <rdfs:label>Isaac Asimov</rdfs:label>
+        <br:name rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Isaac Asimov</br:name>
+    </owl:NamedIndividual>
+    
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#Carolyn_Keene">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Author"/>
+        <rdfs:label>Carolyn Keene</rdfs:label>
+        <br:name rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Carolyn Keene</br:name>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#Gillian_Flynn">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Author"/>
+        <rdfs:label>Gillian Flynn</rdfs:label>
+        <br:name rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gillian Flynn</br:name>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#George_R_R_Martin">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Author"/>
+        <rdfs:label>George R. R. Martin</rdfs:label>
+        <br:name rdf:datatype="http://www.w3.org/2001/XMLSchema#string">George R. R. Martin</br:name>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/book-recommendation#Andy_Weir">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Author"/>
+        <rdfs:label>Andy Weir</rdfs:label>
+        <br:name rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Andy Weir</br:name>
+    </owl:NamedIndividual>
+
 </rdf:RDF>
