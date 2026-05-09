@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF 
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:ex="http://example.org/book-recommendation#">
+
+    <!-- Users Alice and Bob -->
+    <rdf:Description rdf:about="http://example.org/book-recommendation#Alice">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#User"/>
+        <ex:readingLevel>Intermediate</ex:readingLevel>
+        <ex:preferredTheme>Science Fiction</ex:preferredTheme>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="http://example.org/book-recommendation#Bob">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#User"/>
+        <ex:readingLevel>Beginner</ex:readingLevel>
+        <ex:preferredTheme>Mystery</ex:preferredTheme>
+    </rdf:Description>
+
+    <!-- Books -->
+    <rdf:Description rdf:about="http://example.org/book-recommendation#Dune">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <ex:title>Dune</ex:title>
+        <ex:author>Frank Herbert</ex:author>
+        <ex:theme>Science Fiction</ex:theme>
+        <ex:theme>Fantasy</ex:theme>
+        <ex:suitableReadingLevel>Advanced</ex:suitableReadingLevel>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="http://example.org/book-recommendation#TheSilentPatient">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <ex:title>The Silent Patient</ex:title>
+        <ex:theme>Mystery</ex:theme>
+        <ex:theme>Murder</ex:theme>
+        <ex:suitableReadingLevel>Intermediate</ex:suitableReadingLevel>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="http://example.org/book-recommendation#HungerGames">
+        <rdf:type rdf:resource="http://example.org/book-recommendation#Book"/>
+        <ex:title>Hunger Games</ex:title>
+        <ex:theme>Science Fiction</ex:theme>
+        <ex:theme>Fantasy</ex:theme>
+        <ex:suitableReadingLevel>Beginner</ex:suitableReadingLevel>
+    </rdf:Description>
+
+</rdf:RDF>

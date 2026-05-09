@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Books List</title>
+    <style>
+        table { border-collapse: collapse; width: 60%; margin-top: 20px;}
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <!-- Thymeleaf conditional to change title based on whether a username was given -->
+    <h1 th:if="${username != null}" th:text="'Book Recommendations for ' + ${username}">Recommendations</h1>
+    <h1 th:unless="${username != null}">All Books in RDF Model</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Theme(s)</th>
+                <th>Reading Level</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- We iterate over the list of maps 'books' passed by HomeController -->
+            <tr th:each="book : ${books}">
+                <td th:text="${book.get('title')}">Title</td>
+                <!-- Use 'Unknown' if the book doesn't have an author recorded (like The Silent Patient or Hunger Games) -->
+                <td th:text="${book.get('author') != null ? book.get('author') : 'Unknown'}">Author</td>
+                <td th:text="${book.get('themes')}">Themes</td>
+                <td th:text="${book.get('readingLevel')}">Level</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/}">Back Home</a>
+</body>
+</html>

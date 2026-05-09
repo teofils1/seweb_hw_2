@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Semantic Web Homework</title>
+</head>
+<body>
+    <h1>Semantic Web Book Recommendations using Apache Jena</h1>
+    
+    <p>Check your Java console output; the RdfService has printed all triples for demonstration.</p>
+
+    <h2>Explore:</h2>
+    <ul>
+        <li><a th:href="@{/books}">View All Books</a></li>
+        <li><a th:href="@{/books(username='Alice')}">View Recommendations for Alice (Intermediate, Science Fiction)</a></li>
+        <li><a th:href="@{/books(username='Bob')}">View Recommendations for Bob (Beginner, Mystery)</a></li>
+    </ul>
+
+</body>
+</html>
