@@ -7,10 +7,18 @@ import org.apache.jena.rdf.model.ModelFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
+import java.io.FileOutputStream; // ADDED THIS
+import java.io.File; // ADDED THIS
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.apache.jena.rdf.model.Property; // ADDED THIS
+import org.apache.jena.rdf.model.Resource; // ADDED THIS
+import org.apache.jena.rdf.model.ResIterator; // ADDED THIS
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.rdf.model.RDFNode;
 
 /**
  * Service to manage the interactions with the Apache Jena RDF Model.
@@ -150,5 +158,163 @@ public class RdfService {
             "} GROUP BY ?title ?author ?readingLevel";
             
         return executeSelectQuery(queryString);
+    }
+
+    /**
+     * Saves the current working Model back into the rdf file.
+     * Writing it back to src/main/resources/... ensures persistence for this homework assignment.
+     */
+    public void saveModel() {
+        try {
+            // Write back to the exact location requested so homework changes persist
+            File file = new File("src/main/resources/data/books.rdf");
+            FileOutputStream out = new FileOutputStream(file);
+            model.write(out, "RDF/XML");
+            out.close();
+            System.out.println("Model safely rewritten/updated to books.rdf.");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Adds an entirely new Book into the Jena Model and saves to file.
+     */
+    public void addBook(String title, String author, String themesStr, String readingLevel) {
+        // Construct standard URI without spaces
+        String bookUri = NAMESPACE + title.replaceAll("\\s+", "");
+        Resource book = model.createResource(bookUri);
+        
+        // Define it as type Book
+        Property typeProp = model.createProperty("http://www.w3.org/1999/02/22-rdf-syntax-ns#type");
+        Resource bookClass = model.createResource(NAMESPACE + "Book");
+        model.add(book, typeProp, bookClass);
+        
+        Property titleProp = model.createProperty(NAMESPACE + "title");
+        model.add(book, titleProp, title);
+        
+        if (author != null && !author.isBlank()) {
+            Property authorProp = model.createProperty(NAMESPACE + "author");
+            model.add(book, authorProp, author);
+        }
+        
+        if (themesStr != null && !themesStr.isBlank()) {
+            Property themeProp = model.createProperty(NAMESPACE + "theme");
+            String[] themes = themesStr.split(",");
+            for (String t : themes) {
+                model.add(book, themeProp, t.trim());
+            }
+        }
+        
+        if (readingLevel != null && !readingLevel.isBlank()) {
+            Property levelProp = model.createProperty(NAMESPACE + "suitableReadingLevel");
+            model.add(book, levelProp, readingLevel);
+        }
+        
+        // Finally, persist modifications
+        saveModel();
+    }
+
+    /**
+     * Updates an existing book inside the Model. We remove the old properties and insert the new ones.
+     */
+    public void updateBook(String title, String author, String themesStr, String readingLevel) {
+        // We find the book based on the literal exact title String
+        Property titleProp = model.createProperty(NAMESPACE + "title");
+        ResIterator iter = model.listResourcesWithProperty(titleProp, title);
+        
+        if (iter.hasNext()) {
+            Resource book = iter.nextResource();
+            
+            // Remove the old author and add the new one
+            Property authorProp = model.createProperty(NAMESPACE + "author");
+            book.removeAll(authorProp);
+            if (author != null && !author.isBlank()) {
+                book.addProperty(authorProp, author);
+            }
+            
+            // Remove the old themes and add the new comma separated ones
+            Property themeProp = model.createProperty(NAMESPACE + "theme");
+            book.removeAll(themeProp);
+            if (themesStr != null && !themesStr.isBlank()) {
+                String[] themes = themesStr.split(",");
+                for (String t : themes) {
+                    book.addProperty(themeProp, t.trim());
+                }
+            }
+            
+            // Remove the old reading level and add the newly specified one
+            Property levelProp = model.createProperty(NAMESPACE + "suitableReadingLevel");
+            book.removeAll(levelProp);
+            if (readingLevel != null && !readingLevel.isBlank()) {
+                book.addProperty(levelProp, readingLevel);
+            }
+        }
+        
+        // Push changes to disk
+        saveModel();
+    }
+
+    /**
+     * Upload an external RDF file into the model, and save it.
+     */
+    public void uploadRdf(InputStream in) {
+        // Read the RDF data from the uploaded stream into the current model
+        model.read(in, null, "RDF/XML");
+        System.out.println("New RDF file appended to model.");
+        // Persist the combined model to our main books.rdf
+        saveModel();
+    }
+
+    /**
+     * Convert the Model statements into JSON-friendly format for Graph Visualization.
+     */
+    public GraphResponse getGraphData() {
+        GraphResponse response = new GraphResponse();
+        Map<String, GraphNode> nodeMap = new HashMap<>();
+        List<GraphEdge> edges = new ArrayList<>();
+
+        StmtIterator iter = model.listStatements();
+        while (iter.hasNext()) {
+            Statement stmt = iter.nextStatement();
+            
+            // Short labels
+            String subLabel = getShortLabel(stmt.getSubject());
+            String objLabel = getShortLabel(stmt.getObject());
+            String predLabel = getShortLabel(stmt.getPredicate());
+
+            // Build Nodes Map to ensure uniqueness
+            if (!nodeMap.containsKey(subLabel)) {
+                nodeMap.put(subLabel, new GraphNode(subLabel, subLabel));
+            }
+            if (!nodeMap.containsKey(objLabel)) {
+                nodeMap.put(objLabel, new GraphNode(objLabel, objLabel));
+            }
+
+            // Create Edge
+            edges.add(new GraphEdge(subLabel, objLabel, predLabel));
+        }
+
+        response.setNodes(new ArrayList<>(nodeMap.values()));
+        response.setEdges(edges);
+        return response;
+    }
+
+    /**
+     * Helper to shorten long URIs into readable strings for the graph UI.
+     */
+    private String getShortLabel(RDFNode node) {
+        if (node.isLiteral()) {
+            return node.asLiteral().getString();
+        } else if (node.isResource() && node.asResource().getURI() != null) {
+            String uri = node.asResource().getURI();
+            if (uri.contains("#")) {
+                return uri.substring(uri.lastIndexOf('#') + 1);
+            } else if (uri.contains("/")) {
+                return uri.substring(uri.lastIndexOf('/') + 1);
+            }
+            return uri;
+        }
+        return node.toString();
     }
 }

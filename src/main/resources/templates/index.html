@@ -2,18 +2,27 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Semantic Web Homework</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Semantic Web Book Recommendations using Apache Jena</h1>
-    
-    <p>Check your Java console output; the RdfService has printed all triples for demonstration.</p>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow-sm p-4 border-0">
+            <h1 class="mb-3 text-dark">Semantic Web Book Recommendations</h1>
+            <p class="text-secondary">Apache Jena backend is active. Check console for triples output.</p>
 
-    <h2>Explore:</h2>
-    <ul>
-        <li><a th:href="@{/books}">View All Books</a></li>
-        <li><a th:href="@{/books(username='Alice')}">View Recommendations for Alice (Intermediate, Science Fiction)</a></li>
-        <li><a th:href="@{/books(username='Bob')}">View Recommendations for Bob (Beginner, Mystery)</a></li>
-    </ul>
-
+            <h3 class="mt-4 border-bottom pb-2 text-dark">Explore</h3>
+            <div class="list-group mt-3 list-group-flush border">
+                <a th:href="@{/books}" class="list-group-item list-group-item-action">📖 View All Books</a>
+                <a th:href="@{/books(username='Alice')}" class="list-group-item list-group-item-action">🤖 Recommendations for Alice (Intermediate, Sci-Fi)</a>
+                <a th:href="@{/books(username='Bob')}" class="list-group-item list-group-item-action">🕵️ Recommendations for Bob (Beginner, Mystery)</a>
+            </div>
+            
+            <h3 class="mt-5 border-bottom pb-2 text-dark">Ontology Mapping (Exercise 2)</h3>
+            <div class="list-group mt-3 list-group-flush border">
+                <a th:href="@{/rdf/upload}" class="list-group-item list-group-item-action">📁 Upload an RDF/XML Model</a>
+                <a th:href="@{/rdf/graph}" class="list-group-item list-group-item-action">🕸️ View Knowledge Graph Topology</a>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

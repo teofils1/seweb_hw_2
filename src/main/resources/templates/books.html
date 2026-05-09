@@ -2,39 +2,40 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Books List</title>
-    <style>
-        table { border-collapse: collapse; width: 60%; margin-top: 20px;}
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <!-- Thymeleaf conditional to change title based on whether a username was given -->
-    <h1 th:if="${username != null}" th:text="'Book Recommendations for ' + ${username}">Recommendations</h1>
-    <h1 th:unless="${username != null}">All Books in RDF Model</h1>
+<body class="bg-light text-dark">
+    <div class="container mt-5">
+        <h1 class="mb-4" th:if="${username != null}" th:text="'Recommendations for ' + ${username}">Recommendations</h1>
+        <h1 class="mb-4" th:unless="${username != null}">All Books</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Author</th>
-                <th>Theme(s)</th>
-                <th>Reading Level</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- We iterate over the list of maps 'books' passed by HomeController -->
-            <tr th:each="book : ${books}">
-                <td th:text="${book.get('title')}">Title</td>
-                <!-- Use 'Unknown' if the book doesn't have an author recorded (like The Silent Patient or Hunger Games) -->
-                <td th:text="${book.get('author') != null ? book.get('author') : 'Unknown'}">Author</td>
-                <td th:text="${book.get('themes')}">Themes</td>
-                <td th:text="${book.get('readingLevel')}">Level</td>
-            </tr>
-        </tbody>
-    </table>
+        <div class="bg-white border rounded shadow-sm">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Theme(s)</th>
+                        <th>Reading Level</th>
+                    </tr>
+                </thead>
+                <tbody class="align-middle">
+                    <tr th:each="book : ${books}">
+                        <td>
+                            <a class="text-decoration-none" th:href="@{/books/{title}(title=${book.get('title')})}" th:text="${book.get('title')}">Title</a>
+                        </td>
+                        <td th:text="${book.get('author') != null ? book.get('author') : 'Unknown'}">Author</td>
+                        <td th:text="${book.get('themes')}">Themes</td>
+                        <td th:text="${book.get('readingLevel')}">Level</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <br>
-    <a th:href="@{/}">Back Home</a>
+        <div class="mt-4">
+            <a class="btn btn-primary px-4" th:href="@{/books/add}">Add Book</a>
+            <a class="btn btn-outline-secondary px-4 ms-2" th:href="@{/}">Home</a>
+        </div>
+    </div>
 </body>
 </html>
