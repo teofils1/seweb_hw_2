@@ -4,6 +4,8 @@ import jakarta.annotation.PostConstruct;
 import org.apache.jena.query.*;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -32,6 +34,15 @@ public class RdfService {
     
     // The namespace defined in the RDF file.
     private static final String NAMESPACE = "http://example.org/book-recommendation#";
+
+    /**
+     * Lazy-injected reference to the vector store, so we can rebuild the
+     * RAG search index whenever RDF data changes (add/edit/upload).
+     * @Lazy breaks the circular dependency: LocalVectorStoreService → RdfService.
+     */
+    @Autowired
+    @Lazy
+    private VectorStoreService vectorStoreService;
 
     /**
      * Initializes the service by creating an empty model and loading our RDF data.
@@ -165,6 +176,32 @@ public class RdfService {
     }
 
     /**
+     * Returns the underlying Jena Model so other services can access the RDF graph.
+     */
+    public org.apache.jena.rdf.model.Model getModel() {
+        return model;
+    }
+
+    /**
+     * Retrieves all users defined in the model, along with their preferences.
+     * Used by the RAG pipeline to build user-related text chunks.
+     */
+    public List<Map<String, String>> getAllUsers() {
+        String queryString =
+            "PREFIX ex: <" + NAMESPACE + "> " +
+            "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> " +
+            "SELECT ?user ?name ?preferredTheme ?readingLevel " +
+            "WHERE { " +
+            "   ?user a ex:User . " +
+            "   OPTIONAL { ?user rdfs:label ?name } . " +
+            "   OPTIONAL { ?user ex:preferredTheme ?preferredTheme } . " +
+            "   OPTIONAL { ?user ex:readingLevel ?readingLevel } . " +
+            "}";
+
+        return executeSelectQuery(queryString);
+    }
+
+    /**
      * Saves the current working Model back into the rdf file.
      * Writing it back to src/main/resources/... ensures persistence for this homework assignment.
      */
@@ -176,6 +213,11 @@ public class RdfService {
             model.write(out, "RDF/XML");
             out.close();
             System.out.println("Model safely rewritten/updated to books.rdf.");
+            
+            // Rebuild the RAG vector store index to reflect the updated data
+            if (vectorStoreService != null) {
+                vectorStoreService.rebuildIndexFromRdf();
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
