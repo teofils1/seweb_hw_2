@@ -98,35 +98,39 @@ public class RdfService {
         // GROUP_CONCAT is used in case a book has multiple themes (e.g., Science Fiction, Fantasy)
         String queryString = 
             "PREFIX ex: <" + NAMESPACE + "> " +
-            "SELECT ?title (GROUP_CONCAT(?theme; separator=', ') AS ?themes) ?author ?readingLevel " +
+            "SELECT ?book ?title (GROUP_CONCAT(?theme; separator=', ') AS ?themes) ?author ?readingLevel " +
             "WHERE { " +
             "   ?book a ex:Book . " +
             "   ?book ex:title ?title . " +
             "   OPTIONAL { ?book ex:theme ?theme } . " +
             "   OPTIONAL { ?book ex:author ?author } . " +
             "   OPTIONAL { ?book ex:suitableReadingLevel ?readingLevel } . " +
-            "} GROUP BY ?title ?author ?readingLevel";
+            "} GROUP BY ?book ?title ?author ?readingLevel";
             
         return executeSelectQuery(queryString);
     }
 
     /**
      * Retrieves a specific book by its exact title.
+     * Uses ParameterizedSparqlString to safely handle spaces and quotes in titles.
      */
     public List<Map<String, String>> getBookByTitle(String title) {
-        String queryString = 
+        ParameterizedSparqlString pss = new ParameterizedSparqlString();
+        pss.setCommandText(
             "PREFIX ex: <" + NAMESPACE + "> " +
-            "SELECT ?title (GROUP_CONCAT(?theme; separator=', ') AS ?themes) ?author ?readingLevel " +
+            "SELECT ?book ?title (GROUP_CONCAT(?theme; separator=', ') AS ?themes) ?author ?readingLevel " +
             "WHERE { " +
             "   ?book a ex:Book . " +
             "   ?book ex:title ?title . " +
-            "   FILTER (str(?title) = \"" + title + "\") " + // Filter by title
+            "   FILTER (str(?title) = ?targetTitle) " + // Safely filter by title
             "   OPTIONAL { ?book ex:theme ?theme } . " +
             "   OPTIONAL { ?book ex:author ?author } . " +
             "   OPTIONAL { ?book ex:suitableReadingLevel ?readingLevel } . " +
-            "} GROUP BY ?title ?author ?readingLevel";
+            "} GROUP BY ?book ?title ?author ?readingLevel"
+        );
+        pss.setLiteral("targetTitle", title);
             
-        return executeSelectQuery(queryString);
+        return executeSelectQuery(pss.toString());
     }
 
     /**
@@ -136,7 +140,7 @@ public class RdfService {
         // Use a subquery to find matching books, then fetch all details including all themes
         String queryString = 
             "PREFIX ex: <" + NAMESPACE + "> " +
-            "SELECT ?title (GROUP_CONCAT(?theme; separator=', ') AS ?themes) ?author ?readingLevel " +
+            "SELECT ?book ?title (GROUP_CONCAT(?theme; separator=', ') AS ?themes) ?author ?readingLevel " +
             "WHERE { " +
             "   { " +
             "       SELECT DISTINCT ?book " +
@@ -155,7 +159,7 @@ public class RdfService {
             "   OPTIONAL { ?book ex:theme ?theme } . " +
             "   OPTIONAL { ?book ex:author ?author } . " +
             "   OPTIONAL { ?book ex:suitableReadingLevel ?readingLevel } . " +
-            "} GROUP BY ?title ?author ?readingLevel";
+            "} GROUP BY ?book ?title ?author ?readingLevel";
             
         return executeSelectQuery(queryString);
     }

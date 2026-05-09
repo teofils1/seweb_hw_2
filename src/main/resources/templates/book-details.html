@@ -15,26 +15,30 @@
                     <tbody>
                         <tr>
                             <th class="w-25 text-end text-secondary">Title:</th>
-                            <td class="fw-medium" th:text="${book.get('title')}"></td>
+                            <td class="fw-medium" th:text="${book.title}"></td>
                         </tr>
                         <tr>
                             <th class="w-25 text-end text-secondary">Author:</th>
-                            <td th:text="${book.get('author') != null ? book.get('author') : 'Unknown'}"></td>
+                            <td th:text="${book.author != null ? book.author : 'Unknown'}"></td>
                         </tr>
                         <tr>
                             <th class="w-25 text-end text-secondary">Themes:</th>
-                            <td th:text="${book.get('themes')}"></td>
+                            <td th:text="${book.themes}"></td>
                         </tr>
                         <tr>
                             <th class="w-25 text-end text-secondary">Reading Level:</th>
-                            <td th:text="${book.get('readingLevel')}"></td>
+                            <td th:text="${book.readingLevel}"></td>
+                        </tr>
+                        <tr>
+                            <th class="w-25 text-end text-secondary">RDF Resource URI:</th>
+                            <td class="font-monospace text-muted" th:text="${book.uri}"></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <div class="card-footer bg-light py-3 border-top text-end">
                 <a class="btn btn-outline-secondary px-4 me-2" th:href="@{/books}">Back</a>
-                <a class="btn btn-primary px-4" th:href="@{/books/{title}/edit(title=${book.get('title')})}">Edit</a> 
+                <a class="btn btn-primary px-4" th:href="@{/books/{title}/edit(title=${book.title})}">Edit</a> 
             </div>
         </div>
     </div>

@@ -18,136 +18,89 @@
     <rdfs:label>Theme</rdfs:label>
   </rdfs:Class>
   <br:Book rdf:about="http://example.org/book-recommendation#GoneGirl">
-    <br:suitableReadingLevel>Intermediate</br:suitableReadingLevel>
-    <br:theme>Mystery</br:theme>
-    <br:theme>Murder</br:theme>
-    <br:author>Gillian Flynn</br:author>
     <br:title>Gone Girl</br:title>
+    <br:author>Gillian Flynn</br:author>
+    <br:theme>Murder</br:theme>
+    <br:theme>Mystery</br:theme>
+    <br:suitableReadingLevel>Intermediate</br:suitableReadingLevel>
+  </br:Book>
+  <br:User rdf:about="http://example.org/book-recommendation#Alice">
+    <br:readingLevel>Intermediate</br:readingLevel>
+    <br:preferredTheme>Science Fiction</br:preferredTheme>
+    <rdfs:label>Alice</rdfs:label>
+    <br:hasReadingLevel rdf:resource="http://example.org/book-recommendation#Intermediate"/>
+    <br:hasPreferredTheme rdf:resource="http://example.org/book-recommendation#Science_Fiction"/>
+  </br:User>
+  <br:Book rdf:about="http://example.org/book-recommendation#HarryPoter">
+    <br:suitableReadingLevel>Beginner</br:suitableReadingLevel>
+    <br:author>J. K. Rowling</br:author>
+    <br:theme>Action</br:theme>
+    <br:title>Harry Poter</br:title>
+  </br:Book>
+  <br:Book rdf:about="http://example.org/book-recommendation#NancyDrew">
+    <br:title>Nancy Drew</br:title>
+    <br:theme>Mystery</br:theme>
+    <br:author>Carolyn Keene</br:author>
+    <br:suitableReadingLevel>Beginner</br:suitableReadingLevel>
+  </br:Book>
+  <br:Book rdf:about="http://example.org/book-recommendation#Dune">
+    <br:title>Dune</br:title>
+    <br:author>Frank Herbert</br:author>
+    <br:theme>Fantasy</br:theme>
+    <br:suitableReadingLevel>Advanced</br:suitableReadingLevel>
+    <br:theme>Science Fiction</br:theme>
+  </br:Book>
+  <br:Book rdf:about="http://example.org/book-recommendation#HarryPotter">
+    <br:title>Harry Potter and the Sorcerer's Stone</br:title>
+    <br:author>J.K. Rowling</br:author>
+    <br:theme>Fantasy</br:theme>
+    <br:suitableReadingLevel>Beginner</br:suitableReadingLevel>
   </br:Book>
   <br:User rdf:about="http://example.org/book-recommendation#Bob">
-    <br:hasPreferredTheme>
-      <br:Theme rdf:about="http://example.org/book-recommendation#Mystery">
-        <rdfs:label>Mystery</rdfs:label>
-      </br:Theme>
-    </br:hasPreferredTheme>
+    <br:readingLevel>Beginner</br:readingLevel>
+    <br:preferredTheme>Mystery</br:preferredTheme>
+    <rdfs:label>Bob</rdfs:label>
     <br:hasReadingLevel>
       <br:ReadingLevel rdf:about="http://example.org/book-recommendation#Beginner">
         <rdfs:label>Beginner</rdfs:label>
       </br:ReadingLevel>
     </br:hasReadingLevel>
-    <rdfs:label>Bob</rdfs:label>
-    <br:preferredTheme>Mystery</br:preferredTheme>
-    <br:readingLevel>Beginner</br:readingLevel>
+    <br:hasPreferredTheme>
+      <br:Theme rdf:about="http://example.org/book-recommendation#Mystery">
+        <rdfs:label>Mystery</rdfs:label>
+      </br:Theme>
+    </br:hasPreferredTheme>
   </br:User>
   <br:Book rdf:about="http://example.org/book-recommendation#Foundation">
-    <br:suitableReadingLevel>Advanced</br:suitableReadingLevel>
-    <br:theme>Science Fiction</br:theme>
-    <br:author>Isaac Asimov</br:author>
+    <br:suitableReadingLevel>Intermediate</br:suitableReadingLevel>
     <br:title>Foundation</br:title>
+    <br:author>Isaac Asimov</br:author>
+    <br:theme>Science Fiction</br:theme>
+  </br:Book>
+  <br:Book rdf:about="http://example.org/book-recommendation#TheSilentPatient">
+    <br:title>The Silent Patient</br:title>
+    <br:theme>Mystery</br:theme>
+    <br:author>Author</br:author>
+    <br:theme>Murder</br:theme>
+    <br:suitableReadingLevel>Intermediate</br:suitableReadingLevel>
   </br:Book>
   <br:Book rdf:about="http://example.org/book-recommendation#HungerGames">
     <br:theme>Fantasy</br:theme>
+    <br:author>Collins</br:author>
     <br:title>Hunger Games</br:title>
-    <br:theme>Science Fiction</br:theme>
-    <br:suitableReadingLevel>Intermediate</br:suitableReadingLevel>
-  </br:Book>
-  <br:Book rdf:about="http://example.org/book-recommendation#Hunger_Games">
-    <br:suitableForLevel rdf:resource="http://example.org/book-recommendation#Beginner"/>
-    <br:hasTheme>
-      <br:Theme rdf:about="http://example.org/book-recommendation#Fantasy">
-        <rdfs:label>Fantasy</rdfs:label>
-      </br:Theme>
-    </br:hasTheme>
-    <br:hasTheme>
-      <br:Theme rdf:about="http://example.org/book-recommendation#Science_Fiction">
-        <rdfs:label>Science Fiction</rdfs:label>
-      </br:Theme>
-    </br:hasTheme>
-    <br:hasAuthor>
-      <br:Author rdf:about="http://example.org/book-recommendation#Suzanne_Collins">
-        <rdfs:label>Suzanne Collins</rdfs:label>
-      </br:Author>
-    </br:hasAuthor>
-    <rdfs:label>Hunger Games</rdfs:label>
-    <br:title>Hunger Games</br:title>
+    <br:suitableReadingLevel>Advanced</br:suitableReadingLevel>
   </br:Book>
   <br:Book rdf:about="http://example.org/book-recommendation#AGameOfThrones">
-    <br:suitableReadingLevel>Advanced</br:suitableReadingLevel>
-    <br:theme>Fantasy</br:theme>
-    <br:theme>Action</br:theme>
-    <br:author>George R. R. Martin</br:author>
     <br:title>A Game of Thrones</br:title>
-  </br:Book>
-  <br:Book rdf:about="http://example.org/book-recommendation#The_Silent_Patient">
-    <br:suitableForLevel>
-      <br:ReadingLevel rdf:about="http://example.org/book-recommendation#Intermediate">
-        <rdfs:label>Intermediate</rdfs:label>
-      </br:ReadingLevel>
-    </br:suitableForLevel>
-    <br:hasTheme>
-      <br:Theme rdf:about="http://example.org/book-recommendation#Murder">
-        <rdfs:label>Murder</rdfs:label>
-      </br:Theme>
-    </br:hasTheme>
-    <br:hasTheme rdf:resource="http://example.org/book-recommendation#Mystery"/>
-    <br:hasAuthor>
-      <br:Author rdf:about="http://example.org/book-recommendation#Alex_Michaelides">
-        <rdfs:label>Alex Michaelides</rdfs:label>
-      </br:Author>
-    </br:hasAuthor>
-    <rdfs:label>The Silent Patient</rdfs:label>
-    <br:title>The Silent Patient</br:title>
-  </br:Book>
-  <br:User rdf:about="http://example.org/book-recommendation#Alice">
-    <br:hasPreferredTheme rdf:resource="http://example.org/book-recommendation#Science_Fiction"/>
-    <br:hasReadingLevel rdf:resource="http://example.org/book-recommendation#Intermediate"/>
-    <rdfs:label>Alice</rdfs:label>
-    <br:preferredTheme>Science Fiction</br:preferredTheme>
-    <br:readingLevel>Intermediate</br:readingLevel>
-  </br:User>
-  <br:Book rdf:about="http://example.org/book-recommendation#HarryPoter">
-    <br:title>Harry Poter</br:title>
-    <br:author>J. K. Rowling</br:author>
+    <br:author>George R. R. Martin</br:author>
+    <br:theme>Action</br:theme>
     <br:theme>Fantasy</br:theme>
-    <br:suitableReadingLevel>Beginner</br:suitableReadingLevel>
-  </br:Book>
-  <br:Book rdf:about="http://example.org/book-recommendation#Dune">
-    <br:suitableForLevel>
-      <br:ReadingLevel rdf:about="http://example.org/book-recommendation#Advanced">
-        <rdfs:label>Advanced</rdfs:label>
-      </br:ReadingLevel>
-    </br:suitableForLevel>
-    <br:hasAuthor>
-      <br:Author rdf:about="http://example.org/book-recommendation#Frank_Herbert">
-        <rdfs:label>Frank Herbert</rdfs:label>
-      </br:Author>
-    </br:hasAuthor>
-    <br:theme>Fantasy</br:theme>
-    <br:hasTheme rdf:resource="http://example.org/book-recommendation#Science_Fiction"/>
-    <br:author>Frank Herbert</br:author>
-    <br:theme>Science Fiction</br:theme>
-    <br:title>Dune</br:title>
-    <br:hasTheme rdf:resource="http://example.org/book-recommendation#Fantasy"/>
     <br:suitableReadingLevel>Advanced</br:suitableReadingLevel>
-    <rdfs:label>Dune</rdfs:label>
-  </br:Book>
-  <br:Book rdf:about="http://example.org/book-recommendation#HarryPotter">
-    <br:suitableReadingLevel>Beginner</br:suitableReadingLevel>
-    <br:theme>Fantasy</br:theme>
-    <br:author>J.K. Rowling</br:author>
-    <br:title>Harry Potter and the Sorcerer's Stone</br:title>
-  </br:Book>
-  <br:Book rdf:about="http://example.org/book-recommendation#TheSilentPatient">
-    <br:suitableReadingLevel>Intermediate</br:suitableReadingLevel>
-    <br:theme>Murder</br:theme>
-    <br:author>Author</br:author>
-    <br:theme>Mystery</br:theme>
-    <br:title>The Silent Patient</br:title>
   </br:Book>
   <br:Book rdf:about="http://example.org/book-recommendation#TheMartian">
-    <br:suitableReadingLevel>Intermediate</br:suitableReadingLevel>
+    <br:title>The Martian</br:title>
     <br:theme>Science Fiction</br:theme>
     <br:author>Andy Weir</br:author>
-    <br:title>The Martian</br:title>
+    <br:suitableReadingLevel>Advanced</br:suitableReadingLevel>
   </br:Book>
 </rdf:RDF>

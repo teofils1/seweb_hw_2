@@ -22,11 +22,11 @@
                 <tbody class="align-middle">
                     <tr th:each="book : ${books}">
                         <td>
-                            <a class="text-decoration-none" th:href="@{/books/{title}(title=${book.get('title')})}" th:text="${book.get('title')}">Title</a>
+                            <a class="text-decoration-none" th:href="@{/books/{title}(title=${book.title})}" th:text="${book.title}">Title</a>
                         </td>
-                        <td th:text="${book.get('author') != null ? book.get('author') : 'Unknown'}">Author</td>
-                        <td th:text="${book.get('themes')}">Themes</td>
-                        <td th:text="${book.get('readingLevel')}">Level</td>
+                        <td th:text="${book.author != null ? book.author : 'Unknown'}">Author</td>
+                        <td th:text="${book.themes}">Themes</td>
+                        <td th:text="${book.readingLevel}">Level</td>
                     </tr>
                 </tbody>
             </table>
