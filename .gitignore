@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### API Keys (keep local only) ###
+application-local.properties
+**/application-local.properties
